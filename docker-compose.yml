@@ -1,0 +1,27 @@
+# PostgreSQL para desarrollar con la misma base que producción.
+#
+#   docker compose up -d db
+#   DATABASE_URL=postgresql://alertic:alertic@localhost:5432/alertic npm start
+#
+# El esquema (src/db/schema.sql) se aplica solo al arrancar la API; no hace falta
+# correr migraciones a mano. Los datos viven en el volumen `alertic-pg`.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: alertic
+      POSTGRES_PASSWORD: alertic
+      POSTGRES_DB: alertic
+    ports:
+      - "5432:5432"
+    volumes:
+      - alertic-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alertic -d alertic"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  alertic-pg:
