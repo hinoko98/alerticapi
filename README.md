@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ALERTIC · API
 
 Backend del sistema de alertas tempranas del Instituto Integrado de Comercio,
@@ -527,3 +528,6 @@ el segundo archivo comprueba que la app y el servidor sean del mismo proyecto
 (el error clásico). `fcm:check` pide un token a Google y manda un mensaje con
 `validate_only`, y si falla dice qué hacer. Recorrido completo, con la consola de
 Firebase: `../alertic/FIREBASE.md`.
+=======
+# alerticapi
+>>>>>>> 9b9c531ae652b2bde10849c7e9cf978b3b342a4e
